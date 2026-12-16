@@ -42,7 +42,27 @@
     </div>
   </main>
 
-  <p id="serverCheck" role="status" style="text-align:center;padding:3rem 1rem">Memeriksa koneksi server...</p>
+  <div id="serverCheck" role="status" aria-label="Memeriksa koneksi server" style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:3rem 1rem">
+    <style>
+      .siexa-bounce-wrap{display:inline-flex;align-items:flex-end;gap:12px;height:44px;padding:8px 0 12px}
+      .siexa-bounce-dot{position:relative;width:14px;height:14px}
+      .siexa-bounce-dot::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c,#FF6B00);box-shadow:0 4px 12px rgba(15,23,42,.18);animation:siexaBounce 1.15s cubic-bezier(.28,.84,.42,1) infinite;animation-delay:var(--d,0s)}
+      .siexa-bounce-dot::after{content:"";position:absolute;left:1px;right:1px;bottom:-10px;height:4px;border-radius:50%;background:rgba(15,23,42,.18);filter:blur(1px);animation:siexaShadow 1.15s cubic-bezier(.28,.84,.42,1) infinite;animation-delay:var(--d,0s)}
+      .siexa-bounce-dot:nth-child(1){--c:#FF6B00;--d:0s}
+      .siexa-bounce-dot:nth-child(2){--c:#008ecc;--d:.14s}
+      .siexa-bounce-dot:nth-child(3){--c:#10b981;--d:.28s}
+      .siexa-bounce-dot:nth-child(4){--c:#062c65;--d:.42s}
+      @keyframes siexaBounce{0%,100%{transform:translateY(0) scale(1.18,.82)}45%{transform:translateY(-22px) scale(.92,1.12)}55%{transform:translateY(-22px) scale(.96,1.06)}}
+      @keyframes siexaShadow{0%,100%{transform:scaleX(1.15);opacity:.45}50%{transform:scaleX(.55);opacity:.14}}
+      @media (prefers-reduced-motion:reduce){.siexa-bounce-dot::before,.siexa-bounce-dot::after{animation:none}}
+    </style>
+    <div class="siexa-bounce-wrap" aria-hidden="true">
+      <span class="siexa-bounce-dot"></span>
+      <span class="siexa-bounce-dot"></span>
+      <span class="siexa-bounce-dot"></span>
+      <span class="siexa-bounce-dot"></span>
+    </div>
+  </div>
   <noscript>Aktifkan JavaScript untuk menggunakan halaman ini.</noscript>
 </body>
 </html>
