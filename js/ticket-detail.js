@@ -208,7 +208,7 @@ async function loadTicketDetail({ quiet = false } = {}) {
 function renderTicketData(event, feeSettings = {}, isGlobalClosed = false) {
   const isClosed = Boolean(event.isClosed) || isGlobalClosed;
   // Page Title
-  document.title = `${event.ticketName} - Tegal Run 2026`;
+  document.title = `${event.ticketName} - SIEXA HAISEN OFFICIAL`;
 
   // Ticket Cover Image
   const coverImg = document.getElementById('tdTicketCoverImg');

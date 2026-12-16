@@ -300,20 +300,20 @@ function handleWaTemplateChange() {
 
   const c = waActiveContact || {
     customerName: 'Peserta',
-    ticketName: 'Tegal Run 2026',
+    ticketName: 'SIEXA HAISEN OFFICIAL',
     midtransOrderId: 'TR-ORD-001',
     bibNumbers: '10K-001',
     totalAmount: 250000
   };
 
   if (val === 'PAID_TICKET') {
-    input.value = `Halo ${c.customerName},\n\nPembayaran tiket ${c.ticketName} (Order ID: ${c.midtransOrderId || c.orderId}) telah BERHASIL diverifikasi ✅.\n\nNomor BIB: ${c.bibNumbers || '-'}\nTotal: Rp${(c.totalAmount || 0).toLocaleString('id-ID')}\n\nE-Tiket resmi Anda siap digunakan untuk pengambilan Race Pack. Simpan bukti ini dengan baik. Sampai jumpa di Race Day Tegal Run 2026! 🏃‍♂️🔥`;
+    input.value = `Halo ${c.customerName},\n\nPembayaran tiket ${c.ticketName} (Order ID: ${c.midtransOrderId || c.orderId}) telah BERHASIL diverifikasi ✅.\n\nNomor BIB: ${c.bibNumbers || '-'}\nTotal: Rp${(c.totalAmount || 0).toLocaleString('id-ID')}\n\nE-Tiket resmi Anda siap digunakan untuk pengambilan Race Pack. Simpan bukti ini dengan baik. Sampai jumpa di Race Day SIEXA HAISEN OFFICIAL! 🏃‍♂️🔥`;
   } else if (val === 'PENDING_INVOICE') {
     input.value = `Halo ${c.customerName},\n\nPesanan tiket ${c.ticketName} Anda (Order ID: ${c.midtransOrderId || c.orderId}) masih menunggu pembayaran ⏳.\n\nTotal Tagihan: Rp${(c.totalAmount || 0).toLocaleString('id-ID')}\n\nMohon selesaikan pembayaran sebelum batas waktu berakhir agar slot Anda tidak dibatalkan otomatis oleh sistem. Terima kasih!`;
   } else if (val === 'RACEPACK_INFO') {
-    input.value = `Halo ${c.customerName},\n\nPengambilan Race Pack (BIB, Jersey & Goodie Bag) Tegal Run 2026 akan dilaksanakan pada:\n📅 H-2 & H-1 Race Day\n📍 Race Village Alun-Alun Kota Tegal\n⏰ 09.00 - 18.00 WIB\n\nTunjukkan E-Tiket & KTP asli saat pengambilan. Terima kasih!`;
+    input.value = `Halo ${c.customerName},\n\nPengambilan Race Pack (BIB, Jersey & Goodie Bag) SIEXA HAISEN OFFICIAL akan dilaksanakan pada:\n📅 H-2 & H-1 Race Day\n📍 Race Village Alun-Alun Kota Tegal\n⏰ 09.00 - 18.00 WIB\n\nTunjukkan E-Tiket & KTP asli saat pengambilan. Terima kasih!`;
   } else if (val === 'THANK_YOU') {
-    input.value = `Halo ${c.customerName},\n\nTerima kasih telah menjadi bagian dari Tegal Run 2026! Semangat berlatih dan jaga kesehatan menuju garis start. Jika membutuhkan bantuan, hubungi kami di sini. Salam Pelari! 🏅`;
+    input.value = `Halo ${c.customerName},\n\nTerima kasih telah menjadi bagian dari SIEXA HAISEN OFFICIAL! Semangat berlatih dan jaga kesehatan menuju garis start. Jika membutuhkan bantuan, hubungi kami di sini. Salam Pelari! 🏅`;
   }
 }
 

@@ -590,7 +590,7 @@ function renderTickets(events) {
     grid.innerHTML = `
       <div class="tickets-empty-state" role="status">
         <span class="tickets-empty-icon" aria-hidden="true"><i class="fa-solid fa-ticket-simple"></i></span>
-        <span class="tickets-empty-label">Informasi Tegal Run</span>
+        <span class="tickets-empty-label">Informasi SIEXA HAISEN OFFICIAL</span>
         <h3>Kategori lomba sedang disiapkan</h3>
         <p>Pilihan kategori, harga, dan detail pendaftaran akan tersedia di sini. Silakan kunjungi kembali halaman ini untuk melihat informasi terbaru.</p>
       </div>
@@ -674,7 +674,7 @@ function renderTickets(events) {
       <!-- E-Tiket Stub Header -->
       <div class="ticket-stub-header">
         <div class="ticket-stub-brand">
-          <i class="fa-solid fa-bolt" style="color: var(--color-primary);"></i> TEGAL RUN 2026
+          <i class="fa-solid fa-bolt" style="color: var(--color-primary);"></i> SIEXA HAISEN OFFICIAL
         </div>
         <div class="ticket-stub-tag">
           ${closedStatusLabel === 'SOLD'
@@ -1058,7 +1058,7 @@ function openRegistrationModal(selectedEvent = null) {
       ? 'Pendaftaran ditutup otomatis karena acara telah dimulai.'
       : state.globalRegistrationPhase === 'COMPLETED'
         ? 'Pendaftaran ditutup karena hari pelaksanaan acara telah lewat.'
-        : 'Seluruh pendaftaran Tegal Run 2026 telah ditutup oleh panitia.';
+        : 'Seluruh pendaftaran SIEXA HAISEN OFFICIAL telah ditutup oleh panitia.';
     showToast('error', 'Pendaftaran Ditutup', message);
     return;
   }
@@ -2755,7 +2755,7 @@ async function loadWebsiteSettings() {
         if (cms.route_gpx_url === '#') {
           gpxBtn.onclick = (e) => {
             e.preventDefault();
-            alert('File GPX Rute Tegal Run 2026 akan dapat diunduh pada H-14 perlombaan.');
+            alert('File GPX Rute SIEXA HAISEN OFFICIAL akan dapat diunduh pada H-14 perlombaan.');
           };
         } else if (/^https?:\/\//i.test(cms.route_gpx_url)) {
           gpxBtn.setAttribute('target', '_blank');
@@ -3097,7 +3097,7 @@ function initApp() {
   const handleGeneralRegisterClick = async (e) => {
     if (e) e.preventDefault();
     if (state.isGlobalClosed) {
-      showToast('error', 'Pendaftaran Ditutup', 'Mohon maaf, seluruh pendaftaran Tegal Run 2026 telah resmi ditutup oleh panitia.');
+      showToast('error', 'Pendaftaran Ditutup', 'Mohon maaf, seluruh pendaftaran SIEXA HAISEN OFFICIAL telah resmi ditutup oleh panitia.');
       return;
     }
     if (state.events.length > 0) {
