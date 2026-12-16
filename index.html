@@ -51,7 +51,9 @@
       .siexa-bounce-dot:nth-child(4){--c:#062c65;--d:.42s}
       @keyframes siexaBounce{0%,100%{transform:translateY(0) scale(1.18,.82)}45%{transform:translateY(-22px) scale(.92,1.12)}55%{transform:translateY(-22px) scale(.96,1.06)}}
       @keyframes siexaShadow{0%,100%{transform:scaleX(1.15);opacity:.45}50%{transform:scaleX(.55);opacity:.14}}
-      @media (prefers-reduced-motion:reduce){.siexa-bounce-dot::before,.siexa-bounce-dot::after{animation:none}}
+      @keyframes siexaLabelPulse{0%,100%{opacity:.65}50%{opacity:1}}
+      .siexa-bounce-label{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.02em;color:#334155;animation:siexaLabelPulse 1.8s ease-in-out infinite}
+      @media (prefers-reduced-motion:reduce){.siexa-bounce-dot::before,.siexa-bounce-dot::after,.siexa-bounce-label{animation:none}}
     </style>
     <div class="siexa-bounce-wrap" aria-hidden="true">
       <span class="siexa-bounce-dot"></span>
@@ -59,6 +61,7 @@
       <span class="siexa-bounce-dot"></span>
       <span class="siexa-bounce-dot"></span>
     </div>
+    <span class="siexa-bounce-label">Memuat halaman...</span>
   </div>
   <noscript>Aktifkan JavaScript untuk menggunakan halaman ini.</noscript>
   <script type="module" src="/js/home-status.js"></script>

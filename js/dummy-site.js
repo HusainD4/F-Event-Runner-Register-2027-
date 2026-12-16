@@ -13,7 +13,7 @@ const check = monitorServer((available) => {
 
 button.addEventListener('click', async () => {
   button.disabled = true;
-  message.innerHTML = '<span class="bounce-loader" role="status" aria-label="Memeriksa koneksi server"><span class="bounce-node"></span><span class="bounce-node"></span><span class="bounce-node"></span><span class="bounce-node"></span></span>';
+  message.innerHTML = '<span class="bounce-loader-wrap" role="status" aria-label="Memuat halaman"><span class="bounce-loader" aria-hidden="true"><span class="bounce-node"></span><span class="bounce-node"></span><span class="bounce-node"></span><span class="bounce-node"></span></span><span class="bounce-label">Memuat halaman...</span></span>';
   try {
     await check();
   } finally {

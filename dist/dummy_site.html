@@ -6,10 +6,10 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#006fba">
   <title>Server Offline - SIEXA</title>
-  <script type="module" crossorigin src="/assets/dummySite-BHw924Hg.js"></script>
+  <script type="module" crossorigin src="/assets/dummySite-BcBtPUli.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/api-B-hi7Nx4.js">
   <link rel="modulepreload" crossorigin href="/assets/server-status-CPJVa9Jb.js">
-  <link rel="stylesheet" crossorigin href="/assets/dummySite-BouCe5Wq.css">
+  <link rel="stylesheet" crossorigin href="/assets/dummySite-CIsnahVK.css">
 </head>
 <body>
   <div class="server-ribbon" role="status">
@@ -39,6 +39,17 @@
         </div>
         <div class="notice" id="informasi">
           <strong>Server belum dapat dijangkau</strong>
+          <div class="notice-status-row" aria-hidden="true">
+            <span class="bounce-loader-wrap">
+              <span class="bounce-loader">
+                <span class="bounce-node"></span>
+                <span class="bounce-node"></span>
+                <span class="bounce-node"></span>
+                <span class="bounce-node"></span>
+              </span>
+              <span class="bounce-label">Memuat halaman...</span>
+            </span>
+          </div>
           <p id="connectionMessage" aria-live="polite">Kami sedang memeriksa koneksi ke server SIEXA. Layanan manajemen event dan penjualan tiket elektronik akan kembali tersedia saat server dapat dijangkau.</p>
           <button type="button" id="retryServer">Periksa koneksi lagi</button>
         </div>
@@ -56,15 +67,21 @@
           <circle cx="400" cy="80" r="90" fill="#00a7e7" opacity="0.14"/>
           <circle cx="70" cy="350" r="110" fill="#defb80" opacity="0.1"/>
           <rect x="64" y="88" width="352" height="72" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-          <circle cx="104" cy="124" r="10" fill="#ed4444"/>
+          <circle cx="104" cy="124" r="10" fill="#ed4444" class="short-flicker"/>
           <rect x="130" y="114" width="160" height="10" rx="5" fill="#ffffff" fill-opacity="0.85"/>
           <rect x="130" y="132" width="105" height="8" rx="4" fill="#b4f0ff" fill-opacity="0.65"/>
           <rect x="64" y="176" width="352" height="72" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-          <circle cx="104" cy="212" r="10" fill="#ed4444"/>
+          <circle cx="104" cy="212" r="10" fill="#ed4444" class="short-flicker"/>
           <rect x="130" y="202" width="190" height="10" rx="5" fill="#ffffff" fill-opacity="0.85"/>
           <rect x="130" y="220" width="125" height="8" rx="4" fill="#b4f0ff" fill-opacity="0.65"/>
-          <rect x="136" y="284" width="208" height="44" rx="22" fill="#ed4444"/>
-          <text x="240" y="311" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="1">SERVER OFFLINE</text>
+          <path d="M240 158 L234 166 L246 170 L238 178" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="spark-arc"/>
+          <path d="M356 150 L368 158 L358 166 L372 174" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spark-arc-alt"/>
+          <circle cx="240" cy="168" r="12" fill="#fde047" fill-opacity="0.35" class="spark-glow"/>
+          <circle cx="364" cy="162" r="10" fill="#38bdf8" fill-opacity="0.35" class="spark-glow"/>
+          <g class="short-flicker">
+            <rect x="136" y="284" width="208" height="44" rx="22" fill="#ed4444"/>
+            <text x="240" y="311" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="1">SERVER OFFLINE</text>
+          </g>
           <text x="240" y="366" text-anchor="middle" fill="#e0f4ff" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700">SIEXA &middot; Event &amp; E-Ticketing Platform</text>
         </svg>
         <figcaption>Status koneksi server SIEXA</figcaption>

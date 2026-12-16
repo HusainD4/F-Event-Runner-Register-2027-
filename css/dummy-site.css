@@ -87,12 +87,25 @@ main { flex: 1; display: flex; align-items: center; }
   box-shadow: 0 12px 40px #063d6610;
 }
 .notice p { color: #46657c; font-size: 0.9rem; line-height: 1.6; }
+.notice-status-row {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 12px; padding: 10px 14px;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #f4de6088;
+}
+.bounce-loader-wrap {
+  display: inline-flex; align-items: center; gap: 12px;
+}
 .bounce-loader {
-  display: inline-flex; align-items: flex-end; gap: 10px;
-  height: 36px; padding: 6px 2px 10px;
+  display: inline-flex; align-items: flex-end; gap: 9px;
+  height: 30px; padding: 4px 2px 8px;
+}
+.bounce-label {
+  font-size: 0.85rem; font-weight: 700; color: #062c65;
+  letter-spacing: 0.01em; animation: status-pulse 1.8s ease-in-out infinite;
 }
 .bounce-node {
-  position: relative; width: 12px; height: 12px;
+  position: relative; width: 10px; height: 10px;
 }
 .bounce-node::before {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
@@ -102,7 +115,7 @@ main { flex: 1; display: flex; align-items: center; }
   animation-delay: var(--dot-delay, 0s);
 }
 .bounce-node::after {
-  content: ""; position: absolute; left: 1px; right: 1px; bottom: -9px; height: 4px;
+  content: ""; position: absolute; left: 1px; right: 1px; bottom: -8px; height: 3.5px;
   border-radius: 50%; background: rgba(6, 44, 101, 0.18); filter: blur(1px);
   animation: siexa-shadow 1.15s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
   animation-delay: var(--dot-delay, 0s);
@@ -111,14 +124,47 @@ main { flex: 1; display: flex; align-items: center; }
 .bounce-node:nth-child(2) { --dot-color: #00a7e7; --dot-delay: 0.14s; }
 .bounce-node:nth-child(3) { --dot-color: #10b981; --dot-delay: 0.28s; }
 .bounce-node:nth-child(4) { --dot-color: #ff6b00; --dot-delay: 0.42s; }
+.spark-arc {
+  stroke-dasharray: 44; stroke-dashoffset: 44; opacity: 0;
+  animation: spark-zap 2.6s ease-in-out infinite;
+}
+.spark-arc-alt {
+  stroke-dasharray: 34; stroke-dashoffset: 34; opacity: 0;
+  animation: spark-zap 2.6s ease-in-out 0.35s infinite;
+}
+.short-flicker {
+  animation: short-flicker 3.2s linear infinite;
+}
+.spark-glow {
+  transform-box: fill-box; transform-origin: center;
+  animation: spark-burst 2.6s ease-out infinite;
+}
 @keyframes siexa-bounce {
   0%, 100% { transform: translateY(0) scale(1.18, 0.82); }
-  45% { transform: translateY(-18px) scale(0.92, 1.12); }
-  55% { transform: translateY(-18px) scale(0.96, 1.06); }
+  45% { transform: translateY(-14px) scale(0.92, 1.12); }
+  55% { transform: translateY(-14px) scale(0.96, 1.06); }
 }
 @keyframes siexa-shadow {
   0%, 100% { transform: scaleX(1.15); opacity: 0.45; }
   50% { transform: scaleX(0.55); opacity: 0.14; }
+}
+@keyframes spark-zap {
+  0%, 58%, 100% { stroke-dashoffset: 44; opacity: 0; }
+  62% { stroke-dashoffset: 0; opacity: 1; }
+  66% { opacity: 0.2; }
+  70% { opacity: 0.95; }
+  78% { stroke-dashoffset: -44; opacity: 0; }
+}
+@keyframes spark-burst {
+  0%, 58%, 100% { transform: scale(0.4); opacity: 0; }
+  63% { transform: scale(1.15); opacity: 0.9; }
+  72% { transform: scale(1.45); opacity: 0.35; }
+  80% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes short-flicker {
+  0%, 57%, 63%, 67%, 72%, 100% { opacity: 1; }
+  59%, 69% { opacity: 0.35; }
+  65% { opacity: 0.72; }
 }
 button {
   border: 0; border-radius: 10px; padding: 12px 18px; background: #006fba;
