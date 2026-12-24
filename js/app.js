@@ -54,6 +54,9 @@ if (appContainer) {
 // Application State
 const state = {
   events: [],
+  activeTenant: null,
+  activeTenants: [],
+  tenantSelectionMode: false,
   selectedEvent: null,
   currentStep: 1,
   participantCount: 1,
@@ -456,7 +459,8 @@ function applyRegistrationStatus() {
       dockBtn.style.pointerEvents = 'none';
     }
     syncRegistrationCtaVisibility(state.cmsVisibility);
-    if (state.events.length) renderTickets(state.events);
+    if (state.tenantSelectionMode) renderTenantCards(state.activeTenants);
+    else if (state.events.length) renderTickets(state.events);
     return;
   }
 
@@ -489,18 +493,46 @@ function applyRegistrationStatus() {
     dockBtn.style.pointerEvents = '';
   }
   syncRegistrationCtaVisibility(state.cmsVisibility);
-  if (state.events.length) renderTickets(state.events);
+  if (state.tenantSelectionMode) renderTenantCards(state.activeTenants);
+  else if (state.events.length) renderTickets(state.events);
 }
 
 async function loadEvents() {
   const skeleton = document.getElementById('pageSkeleton');
 
   try {
-    const events = await apiClient.getEvents();
+    const active = await apiClient.getActiveTenants();
+    const tenants = Array.isArray(active?.tenants) ? active.tenants : [];
+    state.activeTenants = tenants;
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const pathSlug = pathParts.length === 1 && !['index.html', 'admin', 'admin.html', 'racepack-live.html', 'ticket-detail.html', 'cek-tiket.html', 'payment.html', 'e-ticket.html'].includes(pathParts[0])
+      ? pathParts[0]
+      : '';
+
+    let events = [];
+    let tenantData = null;
+    state.tenantSelectionMode = tenants.length > 1 && !pathSlug;
+
+    if (tenants.length === 1) {
+      tenantData = await apiClient.getEventsByTenantSlug(tenants[0].slug);
+      state.activeTenant = tenants[0];
+    } else if (tenants.length > 1 && pathSlug) {
+      tenantData = await apiClient.getEventsByTenantSlug(pathSlug);
+      state.activeTenant = tenantData?.tenant || tenants.find(tenant => tenant.slug === pathSlug) || null;
+    }
+
+    if (tenantData) {
+      events = Array.isArray(tenantData.categories) ? tenantData.categories : [];
+      if (tenantData.tenant?.name) document.title = tenantData.tenant.name;
+    } else if (!state.tenantSelectionMode) {
+      events = await apiClient.getEvents();
+    }
+
     state.events = Array.isArray(events) ? events : [];
     const heroCta = document.getElementById('heroCtaBtn');
     if (heroCta) heroCta.hidden = state.events.length === 0;
-    renderTickets(state.events);
+    if (state.tenantSelectionMode) renderTenantCards(state.activeTenants);
+    else renderTickets(state.events);
     applyRegistrationStatus();
     renderStatsBanner(state.cmsStatsItems);
 
@@ -558,6 +590,33 @@ function initPublicRealtimeUpdates() {
     loadRouteData();
   });
   connectRealtimeSocket();
+}
+
+function renderTenantCards(tenants) {
+  const grid = document.getElementById('ticketsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = tenants.map(tenant => `
+    <article class="ticket-card tenant-card">
+      <div class="ticket-card-header">
+        <span class="ticket-category-badge">Acara Aktif</span>
+        <h3>${escapeHtml(tenant.name)}</h3>
+      </div>
+      <div class="ticket-card-actions">
+        <a class="btn btn-primary btn-glow" href="/${encodeURIComponent(tenant.slug)}">
+          Buka Acara
+        </a>
+      </div>
+    </article>
+  `).join('');
+  grid.classList.toggle('is-empty', tenants.length === 0);
+
+  const tag = document.getElementById('ticketsSectionTag');
+  const title = document.getElementById('ticketsSectionTitle');
+  const description = document.getElementById('ticketsSectionDescription');
+  if (tag) tag.innerHTML = '<i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Acara Aktif';
+  if (title) title.textContent = 'Pilih Acara';
+  if (description) description.textContent = 'Beberapa acara sedang aktif. Pilih acara untuk melihat kategori dan pendaftaran.';
 }
 
 function renderTickets(events) {

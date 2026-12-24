@@ -96,7 +96,10 @@ export function renderJerseyGallery(container, images, { subject = 'jersey', des
   previous.addEventListener('click', () => showImage(activeIndex - 1));
   next.addEventListener('click', () => showImage(activeIndex + 1));
   fullImage.addEventListener('load', fitPreview);
-  window.addEventListener('resize', fitPreview);
+  fullImage.addEventListener('load', () => {
+    if (typeof fullImage.decode === 'function') fullImage.decode().then(fitPreview).catch(() => {});
+  });
+  window.addEventListener('resize', () => requestAnimationFrame(fitPreview));
   stage.append(fullImage, previous, next);
   dialog.append(toolbar, stage);
   images.forEach((url, index) => {

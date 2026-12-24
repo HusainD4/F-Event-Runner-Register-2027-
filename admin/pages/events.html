@@ -1,4 +1,29 @@
 <div class="admin-tab-pane" id="pane-events">
+          <section class="admin-section" aria-labelledby="tenantManagementHeading" data-role="SUPERADMIN">
+            <div class="admin-section-header">
+              <div>
+                <h3 id="tenantManagementHeading"><i class="fa-solid fa-building-circle-check" style="color: var(--color-primary);"></i> Manajemen Acara Aktif</h3>
+                <p>Atur nama, slug URL, dan status publikasi acara multi-tenant.</p>
+              </div>
+              <div class="admin-action-bar">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshTenants"><i class="fa-solid fa-rotate"></i> Segarkan</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="tenantName">Nama Acara</label>
+                <input type="text" class="form-input" id="tenantName" placeholder="Contoh: Tegal Run 2027">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tenantSlug">Slug (opsional)</label>
+                <input type="text" class="form-input" id="tenantSlug" placeholder="otomatis dari nama acara">
+              </div>
+            </div>
+            <label class="event-follow-toggle"><input type="checkbox" id="tenantIsActive" checked><span>Acara aktif</span></label>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCreateTenant" data-role="SUPERADMIN"><i class="fa-solid fa-plus"></i> Tambah Acara</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCancelTenantEdit" hidden>Batal Edit</button>
+            <div id="tenantManagementList" class="admin-events-list" style="margin-top: 16px;"></div>
+          </section>
           <div class="admin-section" data-event-section="section:event-catalog">
             <div class="admin-section-header event-catalog-header">
               <div>

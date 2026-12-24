@@ -146,10 +146,22 @@ window.switchRbacSubTab = switchRbacSubTab;
 
 async function loadAdminsAndRoles() {
   try {
-    const [adminsRes, rolesRes] = await Promise.all([
+    const [adminsRes, rolesRes, tenantsRes] = await Promise.all([
       fetchAdmin('/admin/users-management'),
-      fetchAdmin('/admin/roles')
+      fetchAdmin('/admin/roles'),
+      fetchAdmin('/admin/tenants')
     ]);
+
+    adminState.tenants = tenantsRes?.status === 'success' ? (tenantsRes.data || []) : [];
+    const tenantContainer = document.getElementById('adminUserTenantIds');
+    if (tenantContainer) {
+      tenantContainer.innerHTML = adminState.tenants.map(tenant => `
+        <label class="admin-checkbox-item">
+          <input type="checkbox" value="${escapeHtml(tenant.id)}">
+          <span>${escapeHtml(tenant.name)} (${escapeHtml(tenant.slug)})</span>
+        </label>
+      `).join('') || '<span class="form-hint">Belum ada tenant/acara.</span>';
+    }
 
     if (rolesRes?.status === 'success') {
       adminState.roles = rolesRes.data || [];
@@ -902,6 +914,7 @@ function openCreateAdminUserModal() {
   document.getElementById('adminUserPassword').required = true;
   document.getElementById('adminPasswordReq').style.display = 'inline';
   document.getElementById('adminPasswordHint').textContent = 'Wajib diisi untuk akun baru (minimal 8 karakter).';
+  document.querySelectorAll('#adminUserTenantIds input[type="checkbox"]').forEach(input => { input.checked = false; });
 
   document.getElementById('modalAdminUserBackdrop')?.classList.add('open');
 }
@@ -917,6 +930,8 @@ function openEditAdminUserModal(admin) {
   document.getElementById('adminUserPassword').required = false;
   document.getElementById('adminPasswordReq').style.display = 'none';
   document.getElementById('adminPasswordHint').textContent = 'Kosongkan jika tidak ingin mengubah password akun ini.';
+  const tenantIds = (admin.tenantLinks || []).map(link => link.tenantId);
+  document.querySelectorAll('#adminUserTenantIds input[type="checkbox"]').forEach(input => { input.checked = tenantIds.includes(input.value); });
 
   document.getElementById('modalAdminUserBackdrop')?.classList.add('open');
 }
@@ -930,7 +945,8 @@ async function handleAdminUserSubmit(e) {
   const roleId = document.getElementById('adminUserRoleId').value;
   const password = document.getElementById('adminUserPassword').value;
 
-  const payload = { fullName, username, email, roleId, isActive: true };
+  const tenantIds = Array.from(document.querySelectorAll('#adminUserTenantIds input[type="checkbox"]:checked'), input => input.value);
+  const payload = { fullName, username, email, roleId, tenantIds, isActive: true };
   if (password) payload.password = password;
 
   try {

@@ -9,6 +9,12 @@
         <input type="hidden" id="eventFormId">
         <div class="admin-modal-body">
           <div class="form-group">
+            <label class="form-label" for="eventFormTenantId">Acara / Tenant <span class="req">*</span></label>
+            <select class="form-input" id="eventFormTenantId" required>
+              <option value="">Memuat daftar acara...</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label class="form-label">Nama Tiket / Kategori Event <span class="req">*</span></label>
             <input type="text" class="form-input" id="eventFormTicketName" placeholder="Contoh: 10K Open Marathon 2026" required>
           </div>
@@ -45,10 +51,14 @@
             <div class="form-group">
               <label class="form-label">URL Gambar Tiket / Cover Kategori</label>
               <input type="url" class="form-input" id="eventFormTicketImage" placeholder="https://images.unsplash.com/...">
+              <input type="file" class="form-input" id="eventFormTicketFile" accept="image/png,image/jpeg,.png,.jpg,.jpeg">
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearEventTicketImage"><i class="fa-solid fa-trash"></i> Lepas Gambar</button>
             </div>
             <div class="form-group">
               <label class="form-label">URL Gambar Medali Finisher</label>
               <input type="url" class="form-input" id="eventFormMedalImage" placeholder="https://images.unsplash.com/...">
+              <input type="file" class="form-input" id="eventFormMedalFile" accept="image/png,image/jpeg,.png,.jpg,.jpeg">
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearEventMedalImage"><i class="fa-solid fa-trash"></i> Lepas Gambar</button>
             </div>
           </div>
           <div class="form-row event-image-previews">
@@ -254,6 +264,11 @@
               <label class="form-label">Email Petugas <span class="req">*</span></label>
               <input type="email" class="form-input" id="adminUserEmail" placeholder="admin@tegalrun.id" required>
             </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Akses Acara / Tenant</label>
+            <div id="adminUserTenantIds" class="admin-checkbox-grid" role="group" aria-label="Akses acara tenant"></div>
+            <small class="form-hint">Kosongkan untuk SUPERADMIN atau akun yang tidak dibatasi. Untuk admin non-super, pilih satu atau lebih acara.</small>
           </div>
           <div class="form-group">
             <label class="form-label">Pilih Peran / Role Akses <span class="req">*</span></label>

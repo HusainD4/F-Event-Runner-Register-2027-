@@ -141,6 +141,36 @@ export const apiClient = {
   /**
    * Mengambil daftar event aktif dari backend
    */
+  async getActiveTenants() {
+    try {
+      const response = await apiFetch('/events/active-tenants', {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+      const result = await response.json();
+      if (response.ok && result.status === 'success') return result.data;
+      return { tenants: [], mode: 'multi' };
+    } catch (err) {
+      console.warn('Gagal mengambil daftar acara aktif:', err);
+      return { tenants: [], mode: 'multi' };
+    }
+  },
+
+  async getEventsByTenantSlug(slug) {
+    try {
+      const response = await apiFetch(`/events/tenant/${encodeURIComponent(slug)}`, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+      const result = await response.json();
+      if (response.ok && result.status === 'success') return result.data;
+      return null;
+    } catch (err) {
+      console.warn('Gagal mengambil acara berdasarkan slug:', err);
+      return null;
+    }
+  },
+
   async getEvents() {
     try {
       const response = await apiFetch('/events', {

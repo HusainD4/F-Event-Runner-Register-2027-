@@ -7,6 +7,7 @@ import { apiFetch } from '../../../js/api.js';
 import { parseJerseyGallery } from '../../../js/jersey-gallery.js';
 
 let globalTimerSettingsLoaded = false;
+let tenantEditingId = null;
 
 async function ensureGlobalTimerSettings() {
   if (globalTimerSettingsLoaded) return;
@@ -25,7 +26,133 @@ async function ensureGlobalTimerSettings() {
   }
 }
 
+async function loadTenants() {
+  const container = document.getElementById('tenantManagementList');
+  try {
+    const res = await fetchAdmin('/admin/tenants');
+    if (res.status !== 'success' || !Array.isArray(res.data)) throw new Error(res.message || 'Gagal memuat acara.');
+
+    const tenants = res.data;
+    if (container) {
+      container.innerHTML = tenants.length ? tenants.map(tenant => `
+        <article class="admin-event-card" data-tenant-id="${escapeHtml(tenant.id)}">
+          <div class="admin-event-card-head">
+            <div><h4>${escapeHtml(tenant.name)}</h4><span>/${escapeHtml(tenant.slug)}</span></div>
+            <span class="admin-status-badge ${tenant.isActive ? 'is-active' : 'is-inactive'}">${tenant.isActive ? 'Aktif' : 'Tidak Aktif'}</span>
+          </div>
+          <div class="admin-event-card-actions">
+            <button type="button" class="btn btn-secondary btn-sm btn-edit-tenant">Edit</button>
+            <button type="button" class="btn btn-secondary btn-sm btn-toggle-tenant">${tenant.isActive ? 'Nonaktifkan' : 'Aktifkan'}</button>
+            <button type="button" class="btn btn-danger btn-sm btn-delete-tenant">Hapus</button>
+          </div>
+        </article>
+      `).join('') : '<p class="form-hint">Belum ada acara. Tambahkan acara utama terlebih dahulu.</p>';
+
+      container.querySelectorAll('[data-tenant-id]').forEach(card => {
+        const tenant = tenants.find(item => item.id === card.dataset.tenantId);
+        card.querySelector('.btn-edit-tenant')?.addEventListener('click', () => {
+          tenantEditingId = tenant.id;
+          document.getElementById('tenantName').value = tenant.name;
+          document.getElementById('tenantSlug').value = tenant.slug;
+          document.getElementById('tenantIsActive').checked = tenant.isActive;
+          const submitButton = document.getElementById('btnCreateTenant');
+          submitButton.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Acara';
+          document.getElementById('btnCancelTenantEdit').hidden = false;
+          document.getElementById('tenantName').focus();
+        });
+        card.querySelector('.btn-toggle-tenant')?.addEventListener('click', async () => {
+          try {
+            await fetchAdmin(`/admin/tenants/${tenant.id}`, { method: 'PUT', body: JSON.stringify({ isActive: !tenant.isActive }) });
+            showAdminToast('success', 'Status Acara Diperbarui', `${tenant.name} ${tenant.isActive ? 'dinonaktifkan' : 'diaktifkan'}.`);
+            await loadTenants();
+            await loadEvents();
+          } catch (error) {
+            showAdminToast('error', 'Gagal Mengubah Status', error.message);
+          }
+        });
+        card.querySelector('.btn-delete-tenant')?.addEventListener('click', async () => {
+          if (!window.confirm(`Hapus acara "${tenant.name}"?`)) return;
+          try {
+            const res = await fetchAdmin(`/admin/tenants/${tenant.id}`, { method: 'DELETE' });
+            if (res.status !== 'success') throw new Error(res.message || 'Gagal menghapus acara.');
+            showAdminToast('success', 'Acara Dihapus', 'Acara berhasil dihapus.');
+            await loadTenants();
+            await loadEvents();
+          } catch (error) {
+            showAdminToast('error', 'Gagal Menghapus Acara', error.message);
+          }
+        });
+      });
+    }
+
+    const select = document.getElementById('eventFormTenantId');
+    if (select) {
+      const selected = select.value;
+      select.innerHTML = tenants.length
+        ? tenants.map(tenant => `<option value="${escapeHtml(tenant.id)}">${escapeHtml(tenant.name)} (${tenant.isActive ? 'aktif' : 'tidak aktif'})</option>`).join('')
+        : '<option value="">Belum ada acara</option>';
+      if (selected && tenants.some(tenant => tenant.id === selected)) select.value = selected;
+    }
+    adminState.tenants = tenants;
+  } catch (error) {
+    if (container) container.innerHTML = '<p role="alert" class="form-hint">Gagal memuat daftar acara.</p>';
+  }
+}
+
+async function createTenant() {
+  const name = document.getElementById('tenantName')?.value.trim();
+  const slug = document.getElementById('tenantSlug')?.value.trim();
+  const isActive = document.getElementById('tenantIsActive')?.checked ?? true;
+  if (!name) {
+    showAdminToast('warning', 'Nama Acara Wajib Diisi', 'Masukkan nama acara terlebih dahulu.');
+    return;
+  }
+  try {
+    const isEditing = Boolean(tenantEditingId);
+    const res = await fetchAdmin(isEditing ? `/admin/tenants/${tenantEditingId}` : '/admin/tenants', {
+      method: isEditing ? 'PUT' : 'POST',
+      body: JSON.stringify({ name, slug: slug || undefined, isActive }),
+    });
+    if (res.status !== 'success') throw new Error(res.message || (isEditing ? 'Gagal memperbarui acara.' : 'Gagal membuat acara.'));
+    resetTenantForm();
+    showAdminToast('success', isEditing ? 'Acara Diperbarui' : 'Acara Ditambahkan', `Slug: /${res.data.slug}`);
+    await loadTenants();
+  } catch (error) {
+    showAdminToast('error', 'Gagal menyimpan Acara', error.message);
+  }
+}
+
+function resetTenantForm() {
+  tenantEditingId = null;
+  const nameInput = document.getElementById('tenantName');
+  const slugInput = document.getElementById('tenantSlug');
+  const activeInput = document.getElementById('tenantIsActive');
+  if (nameInput) nameInput.value = '';
+  if (slugInput) slugInput.value = '';
+  if (activeInput) activeInput.checked = true;
+  const submitButton = document.getElementById('btnCreateTenant');
+  if (submitButton) submitButton.innerHTML = '<i class="fa-solid fa-plus"></i> Tambah Acara';
+  const cancelButton = document.getElementById('btnCancelTenantEdit');
+  if (cancelButton) cancelButton.hidden = true;
+}
+
 async function loadEvents() {
+  await loadTenants();
+  const refreshTenants = document.getElementById('btnRefreshTenants');
+  const createTenantButton = document.getElementById('btnCreateTenant');
+  if (refreshTenants && refreshTenants.dataset.bound !== 'true') {
+    refreshTenants.dataset.bound = 'true';
+    refreshTenants.addEventListener('click', loadTenants);
+  }
+  if (createTenantButton && createTenantButton.dataset.bound !== 'true') {
+    createTenantButton.dataset.bound = 'true';
+    createTenantButton.addEventListener('click', createTenant);
+  }
+  const cancelTenantEditButton = document.getElementById('btnCancelTenantEdit');
+  if (cancelTenantEditButton && cancelTenantEditButton.dataset.bound !== 'true') {
+    cancelTenantEditButton.dataset.bound = 'true';
+    cancelTenantEditButton.addEventListener('click', resetTenantForm);
+  }
   try {
     const res = await fetchAdmin('/admin/events');
     if (res.status !== 'success' || !Array.isArray(res.data)) {
@@ -370,6 +497,8 @@ function openCreateEventModal() {
   document.getElementById('eventFormTicketImage').value = '';
   document.getElementById('eventFormMedalImage').value = '';
   document.getElementById('eventFormIsClosed').checked = false;
+  const tenantSelect = document.getElementById('eventFormTenantId');
+  if (tenantSelect && adminState.tenants?.length && !tenantSelect.value) tenantSelect.value = adminState.tenants[0].id;
   setupEventFormDecorations();
 
   document.getElementById('modalEventBackdrop')?.classList.add('open');
@@ -385,6 +514,8 @@ function openEditEventModal(ev) {
   document.getElementById('eventFormPrice').value = ev.price;
   document.getElementById('eventFormTicketImage').value = ev.ticketImage || '';
   document.getElementById('eventFormMedalImage').value = ev.medalImage || '';
+  const tenantSelect = document.getElementById('eventFormTenantId');
+  if (tenantSelect && ev.tenantId) tenantSelect.value = ev.tenantId;
   document.getElementById('eventFormFollowGlobalTimer').checked = Boolean(ev.followGlobalTimer);
 
   if (ev.eventDate) {
@@ -428,7 +559,7 @@ function setupEventFormDecorations() {
     const preview = document.getElementById(previewId);
     const image = preview.querySelector('img');
     const updatePreview = () => {
-      const isValidImageUrl = input.checkValidity() && /^https?:\/\//i.test(input.value.trim());
+      const isValidImageUrl = input.checkValidity() && (/^https?:\/\//i.test(input.value.trim()) || /^\/uploads\/[\w.-]+\.(png|jpg)$/i.test(input.value.trim()));
       preview.hidden = !isValidImageUrl;
       if (isValidImageUrl) image.src = input.value;
       else image.removeAttribute('src');
@@ -438,6 +569,77 @@ function setupEventFormDecorations() {
   };
   bindImagePreview('eventFormTicketImage', 'eventTicketImagePreview');
   bindImagePreview('eventFormMedalImage', 'eventMedalImagePreview');
+
+  bindImageFileUpload('eventFormTicketFile', 'eventFormTicketImage');
+  bindImageFileUpload('eventFormMedalFile', 'eventFormMedalImage');
+
+  bindClearEventImage('btnClearEventTicketImage', 'eventFormTicketImage');
+  bindClearEventImage('btnClearEventMedalImage', 'eventFormMedalImage');
+}
+
+function bindClearEventImage(buttonId, inputId) {
+  const button = document.getElementById(buttonId);
+  if (!button || button.dataset.bound === 'true') return;
+  button.dataset.bound = 'true';
+  button.addEventListener('click', () => {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+  });
+}
+
+function bindImageFileUpload(fileId, urlInputId) {
+  const fileInput = document.getElementById(fileId);
+  if (!fileInput || fileInput.dataset.bound === 'true') return;
+  fileInput.dataset.bound = 'true';
+  fileInput.onchange = async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    if (!['image/png', 'image/jpeg'].includes(file.type)) {
+      showAdminToast('error', 'Format Gambar Tidak Valid', 'Gunakan file PNG atau JPG/JPEG.');
+      fileInput.value = '';
+      return;
+    }
+    if (file.size > 14 * 1024 * 1024) {
+      showAdminToast('error', 'Gambar Terlalu Besar', 'Ukuran maksimal gambar adalah 14 MB.');
+      fileInput.value = '';
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('image', file);
+    try {
+      const response = await apiFetch('/admin/images/upload', {
+        method: 'POST',
+        credentials: 'include',
+        body: formData,
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== 'success') throw new Error(result.message || 'Upload gambar gagal.');
+      document.getElementById(urlInputId).value = result.data.url;
+      document.getElementById(urlInputId).dispatchEvent(new Event('input'));
+      showAdminToast('success', 'Gambar Tersimpan', 'Gambar berhasil disimpan di server backend.');
+    } catch (error) {
+      showAdminToast('error', 'Upload Gambar Gagal', error.message);
+    } finally {
+      fileInput.value = '';
+    }
+  };
+}
+
+async function ensureLocalImageUrl(value) {
+  const url = value?.trim() || '';
+  if (!/^https?:\/\//i.test(url)) return url || null;
+  const response = await apiFetch('/admin/images/from-url', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ url }),
+  });
+  const result = await response.json();
+  if (!response.ok || result.status !== 'success') throw new Error(result.message || 'URL gambar gagal disimpan.');
+  return result.data.url;
 }
 
 async function handleEventFormSubmit(e) {
@@ -448,12 +650,14 @@ async function handleEventFormSubmit(e) {
   const stock = parseInt(document.getElementById('eventFormStock').value, 10);
   const price = parseFloat(document.getElementById('eventFormPrice').value);
   const dateVal = document.getElementById('eventFormDate').value;
-  const ticketImage = document.getElementById('eventFormTicketImage').value.trim() || null;
-  const medalImage = document.getElementById('eventFormMedalImage').value.trim() || null;
+  let ticketImage = document.getElementById('eventFormTicketImage').value.trim() || null;
+  let medalImage = document.getElementById('eventFormMedalImage').value.trim() || null;
+  const tenantId = document.getElementById('eventFormTenantId')?.value || null;
   const isClosed = document.getElementById('eventFormIsClosed').checked;
   const followGlobalTimer = document.getElementById('eventFormFollowGlobalTimer').checked;
 
   const payload = {
+    tenantId,
     ticketName,
     category,
     stock,
@@ -466,6 +670,11 @@ async function handleEventFormSubmit(e) {
   };
 
   try {
+    ticketImage = await ensureLocalImageUrl(ticketImage);
+    medalImage = await ensureLocalImageUrl(medalImage);
+    payload.ticketImage = ticketImage;
+    payload.medalImage = medalImage;
+
     let res;
     if (id) {
       res = await fetchAdmin(`/admin/events/${id}`, {
@@ -973,6 +1182,7 @@ window.openEventJerseysModal = openEventJerseysModal;
 
 export {
   loadEvents,
+  loadTenants,
   renderEvents,
   openCreateEventModal,
   openEditEventModal,

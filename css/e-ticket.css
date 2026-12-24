@@ -25,6 +25,7 @@ body {
   font-family: var(--font-family);
   background: var(--color-bg-page);
   color: var(--color-text-main);
+  text-align: justify;
   padding: 24px 16px 60px 16px;
   -webkit-font-smoothing: antialiased;
 }
@@ -319,7 +320,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  text-align: center;
+  text-align: justify;
   position: relative;
 }
 
@@ -579,7 +580,7 @@ body {
   border: 1px solid #E2E8F0;
   border-radius: 10px;
   padding: 8px 10px;
-  text-align: left;
+  text-align: justify;
   font-size: 0.68rem;
   margin-top: 6px;
 }
