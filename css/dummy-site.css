@@ -32,15 +32,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid #006fba; outline-offs
   width: min(1120px, calc(100% - 48px)); margin: 150px auto 0;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
-.brand { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 900; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 900; white-space: nowrap; }
 .brand strong { color: #008ecc; }
+.brand-logo {
+  width: 40px; height: 40px; object-fit: contain;
+  border-radius: 10px; background: #fff; padding: 3px;
+  box-shadow: 0 4px 12px #006fba1f;
+}
 .brand-icon {
   width: 38px; height: 38px; display: grid; place-items: center;
   border-radius: 50%; background: #006fba; color: white; font-size: 1.25rem;
 }
-nav { display: flex; gap: 24px; font-size: 0.85rem; font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.85rem; font-weight: 700; }
 nav a:hover { color: #008ecc; }
-main { flex: 1; display: flex; align-items: center; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .hero {
   width: min(1120px, calc(100% - 48px)); margin: 55px auto 80px;
   display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: start;
@@ -87,6 +92,85 @@ main { flex: 1; display: flex; align-items: center; }
   box-shadow: 0 12px 40px #063d6610;
 }
 .notice p { color: #46657c; font-size: 0.9rem; line-height: 1.6; }
+.notice-status-row {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 12px; padding: 10px 14px;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #f4de6088;
+}
+.bounce-loader-wrap {
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.bounce-loader {
+  display: inline-flex; align-items: flex-end; gap: 9px;
+  height: 30px; padding: 4px 2px 8px;
+}
+.bounce-label {
+  font-size: 0.85rem; font-weight: 700; color: #062c65;
+  letter-spacing: 0.01em; animation: status-pulse 1.8s ease-in-out infinite;
+}
+.bounce-node {
+  position: relative; width: 10px; height: 10px;
+}
+.bounce-node::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--dot-color, #006fba);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--dot-color, #006fba) 45%, transparent);
+  animation: siexa-bounce 1.15s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  animation-delay: var(--dot-delay, 0s);
+}
+.bounce-node::after {
+  content: ""; position: absolute; left: 1px; right: 1px; bottom: -8px; height: 3.5px;
+  border-radius: 50%; background: rgba(6, 44, 101, 0.18); filter: blur(1px);
+  animation: siexa-shadow 1.15s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  animation-delay: var(--dot-delay, 0s);
+}
+.bounce-node:nth-child(1) { --dot-color: #006fba; --dot-delay: 0s; }
+.bounce-node:nth-child(2) { --dot-color: #00a7e7; --dot-delay: 0.14s; }
+.bounce-node:nth-child(3) { --dot-color: #10b981; --dot-delay: 0.28s; }
+.bounce-node:nth-child(4) { --dot-color: #ff6b00; --dot-delay: 0.42s; }
+.spark-arc {
+  stroke-dasharray: 44; stroke-dashoffset: 44; opacity: 0;
+  animation: spark-zap 2.6s ease-in-out infinite;
+}
+.spark-arc-alt {
+  stroke-dasharray: 34; stroke-dashoffset: 34; opacity: 0;
+  animation: spark-zap 2.6s ease-in-out 0.35s infinite;
+}
+.short-flicker {
+  animation: short-flicker 3.2s linear infinite;
+}
+.spark-glow {
+  transform-box: fill-box; transform-origin: center;
+  animation: spark-burst 2.6s ease-out infinite;
+}
+@keyframes siexa-bounce {
+  0%, 100% { transform: translateY(0) scale(1.18, 0.82); }
+  45% { transform: translateY(-14px) scale(0.92, 1.12); }
+  55% { transform: translateY(-14px) scale(0.96, 1.06); }
+}
+@keyframes siexa-shadow {
+  0%, 100% { transform: scaleX(1.15); opacity: 0.45; }
+  50% { transform: scaleX(0.55); opacity: 0.14; }
+}
+@keyframes spark-zap {
+  0%, 58%, 100% { stroke-dashoffset: 44; opacity: 0; }
+  62% { stroke-dashoffset: 0; opacity: 1; }
+  66% { opacity: 0.2; }
+  70% { opacity: 0.95; }
+  78% { stroke-dashoffset: -44; opacity: 0; }
+}
+@keyframes spark-burst {
+  0%, 58%, 100% { transform: scale(0.4); opacity: 0; }
+  63% { transform: scale(1.15); opacity: 0.9; }
+  72% { transform: scale(1.45); opacity: 0.35; }
+  80% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes short-flicker {
+  0%, 57%, 63%, 67%, 72%, 100% { opacity: 1; }
+  59%, 69% { opacity: 0.35; }
+  65% { opacity: 0.72; }
+}
 button {
   border: 0; border-radius: 10px; padding: 12px 18px; background: #006fba;
   color: white; font: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer;
@@ -99,7 +183,39 @@ button:disabled { opacity: 0.65; cursor: wait; }
 }
 .poster img { display: block; width: 100%; height: auto; border-radius: 14px; }
 .poster figcaption { padding: 10px 4px 2px; color: #55778c; text-align: center; font-size: 0.75rem; }
+.legal-section {
+  width: min(1120px, calc(100% - 48px)); margin: 0 auto 64px;
+  display: grid; grid-template-columns: 1fr; gap: 24px;
+}
+.legal-card {
+  padding: 32px; border: 1px solid #cdebf5; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 36px #063d660d;
+}
+.legal-eyebrow {
+  margin: 0 0 6px; color: #0075b4; font-size: 0.72rem;
+  font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.legal-card h2 {
+  margin: 0 0 6px; font-size: 1.3rem; font-weight: 800; color: #062c65;
+}
+.legal-subtitle {
+  margin: 0 0 20px; color: #55778c; font-size: 0.85rem; font-weight: 600;
+}
+.legal-list {
+  margin: 0; padding-left: 20px; color: #3c5970;
+  font-size: 0.86rem; line-height: 1.7;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.legal-list strong { color: #062c65; }
+.legal-sublist {
+  margin: 8px 0 0; padding-left: 18px;
+  display: flex; flex-direction: column; gap: 6px;
+}
 footer { padding: 24px; text-align: center; color: #55778c; font-size: 0.8rem; }
+.footer-links { margin-top: 8px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: #006fba; font-weight: 700; }
+.footer-links a:hover { text-decoration: underline; }
 @keyframes race-start {
   0%, 15%, 100% { transform: translateX(0) skewX(0); }
   23% { transform: translateX(-6px) skewX(-4deg); }
@@ -130,6 +246,8 @@ footer { padding: 24px; text-align: center; color: #55778c; font-size: 0.8rem; }
   .hero { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 32px; margin: 36px auto 48px; }
   .race-title { font-size: clamp(2.7rem, 12vw, 5rem); }
   .poster { width: min(100%, 480px); margin: 0 auto; }
+  .legal-section { width: calc(100% - 32px); grid-template-columns: 1fr; margin-bottom: 48px; }
+  .legal-card { padding: 22px; }
 }
 @media (max-width: 360px) {
   .site-header { align-items: flex-start; flex-direction: column; gap: 14px; }

@@ -2,7 +2,7 @@
   "name": "tegal-run-frontend-2027",
   "version": "1.0.0",
   "private": true,
-  "description": "Frontend UI Platform Pendaftaran & War Tiket Tegal Run 2027",
+  "description": "Frontend UI Platform Pendaftaran & War Tiket SIEXA HAISEN OFFICIAL",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173",

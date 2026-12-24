@@ -1,5 +1,5 @@
 // =============================================================================
-// MODULAR ADMIN PANEL ORCHESTRATOR - TEGAL RUN 2026
+// MODULAR ADMIN PANEL ORCHESTRATOR - SIEXA HAISEN OFFICIAL
 // =============================================================================
 
 // 1. Raw HTML Templates for Modular Panes & Modals

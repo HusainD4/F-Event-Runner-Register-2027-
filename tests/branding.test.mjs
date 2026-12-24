@@ -7,14 +7,14 @@ test('configured website and navbar titles update the footer and page header ind
   const source = (await readFile(new URL('../js/branding.js', import.meta.url), 'utf8'))
     .replace(/^import .*;\s*$/gm, '')
     .replace(/^export /gm, '');
-  const footer = { textContent: 'TEGAL RUN 2026' };
-  const header = { textContent: 'TEGAL RUN 2026' };
+  const footer = { textContent: 'SIEXA HAISEN OFFICIAL' };
+  const header = { textContent: 'SIEXA HAISEN OFFICIAL' };
   const brand = {
     querySelector: () => header,
     setAttribute(name, value) { this[name] = value; },
   };
   const document = {
-    title: 'Halaman - Tegal Run 2026',
+    title: 'Halaman - SIEXA HAISEN OFFICIAL',
     body: { nodeType: 1, querySelectorAll: () => [], getAttribute: () => null },
     head: {},
     querySelector: () => null,
